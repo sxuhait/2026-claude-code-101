@@ -1,0 +1,8 @@
+{ "hooks": {
+  "PreToolUse": [{
+    "matcher": "Edit|Write",
+    "hooks": [{ "type": "command",
+      "command": "jq -r '.tool_input.file_path' | grep -q '.env' && { echo '.env 수정 금지!' >&2; exit 2; } || exit 0"
+    }]
+  }]
+}}
